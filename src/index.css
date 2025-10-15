@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Define custom color variable for cleaner Tailwind use (RGB for #b9bdd3) */
+:root {
+  --color-xc-gray: 185, 189, 211; 
+}
+
+/* 🔦 xCombinator Premium Torchlight Background (Darker at the top) */
+.torch-bg {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  
+  /* Gradient: center moved up to 80% to intensify darkness at the top */
+  background: radial-gradient(
+      circle at 50% 80%, 
+      #2e2e31 0%, 
+      #2a2a2d 5%,
+      #262627 10%,
+      #242426 15%,
+      #232325 20%,
+      #252528 30%,
+      #1f1f22 40%,
+      #1b1b1e 50%,
+      #17171b 60%,
+      #121214 70%,
+      #0f0f11 75%, 
+      #0a0a0e 80%, 
+      #09090c 85%,
+      #08080b 90%,
+      #070709 95%, 
+      #07070b 100% 
+    ),
+    /* Corner vignettes for extra depth */
+    radial-gradient(circle at 0% 100%, #111115 0%, transparent 60%),
+    radial-gradient(circle at 100% 100%, #111115 0%, transparent 60%);
+  
+  background-blend-mode: normal;
+  overflow-x: hidden;
+}
+
+/* Grainy overlay effect */
+.torch-bg::after {
+  content: "";
+  position: fixed; 
+  inset: 0;
+  /* URL for the noise texture */
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.06;
+  mix-blend-mode: overlay; /* Key to making the grain look natural */
+  animation: grainMove 14s linear infinite alternate;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes grainMove {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-10%, -10%); }
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  margin: 0;
+  /* Default text color is #b9bdd3 */
+  color: rgb(var(--color-xc-gray)); 
+}
+
+/* Custom utility classes for #b9bdd3 with controlled opacity */
+.text-xc-gray\/70 { color: rgba(var(--color-xc-gray), 0.7); }
+.text-xc-gray\/60 { color: rgba(var(--color-xc-gray), 0.6); }
+.text-xc-gray\/50 { color: rgba(var(--color-xc-gray), 0.5); }
+.text-xc-gray\/40 { color: rgba(var(--color-xc-gray), 0.4); }
